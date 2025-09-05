@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 from enum import Enum
-from typing import Any, Dict, List, Optional, Tuple, Union, Annotated
+from typing import Any, Dict, List, Optional, Set, Tuple, Union, Annotated
 
 
 from pydantic import (
@@ -99,6 +99,22 @@ class ShapedRecipe(BaseModel):
     result: RecipeItem
     inShape: Shape
     outShape: Optional[Shape] = None
+    
+    def items_in_recipe(self) -> Set[ItemId]:
+        """Returns a set of unique item ids used in the recipe (excluding None)."""
+        ids = set()
+        for row in self.inShape.root:
+            for cell in row:
+                if isinstance(cell, int):
+                    if cell is not None:
+                        ids.add(cell)
+                elif isinstance(cell, tuple):
+                    if cell[0] is not None:
+                        ids.add(cell[0])
+                elif isinstance(cell, IdMetadataCountObject):
+                    if cell.id is not None:
+                        ids.add(cell.id)
+        return ids
 
 
 class ShapelessRecipe(BaseModel):
@@ -107,7 +123,20 @@ class ShapelessRecipe(BaseModel):
 
     result: RecipeItem
     ingredients: Ingredients
-
+    def items_in_recipe(self) -> Set[ItemId]:
+        """Returns a set of unique item ids used in the recipe (excluding None)."""
+        ids = set()
+        for item in self.ingredients:
+            if isinstance(item, int):
+                if item is not None:
+                    ids.add(item)
+            elif isinstance(item, tuple):
+                if item[0] is not None:
+                    ids.add(item[0])
+            elif isinstance(item, IdMetadataCountObject):
+                if item.id is not None:
+                    ids.add(item.id)
+        return ids
 
 Recipe = Union[ShapedRecipe, ShapelessRecipe]
 

@@ -123,7 +123,7 @@ class Block(BaseModel):
     maxStateId: Optional[int] = Field(default=None, ge=0, description="Maximum state id")
     defaultState: Optional[int] = Field(default=None, ge=0, description="Default state id")
 
-    resistance: Optional[float] = Field(ge=-1, description="Blast resistance (null allowed)")
+    resistance: Optional[float] = Field(default=None, ge=-1, description="Blast resistance (null allowed)")
 
     @field_validator("harvestTools", mode="before")
     @classmethod
@@ -155,7 +155,6 @@ class Block(BaseModel):
                     raise TypeError(f"harvestTools[{key_int}] must be a boolean")
             out[key_int] = val
         return out
-
 
 # ---------- Top-level 'blocks' (array with unique items) ----------
 

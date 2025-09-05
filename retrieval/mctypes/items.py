@@ -121,3 +121,10 @@ class Items(RootModel[List[Item]]):
             if item.id == id:
                 return item
         raise ValueError(f"item with id: {id} not found")
+
+    def get_item_name_by_id(self, id: int) -> str:
+        """Returns a item name by its numerical ID."""
+        for item in self.root:
+            if item.id == id:
+                return item.name
+        raise ValueError(f"item with id: {id} not found")
