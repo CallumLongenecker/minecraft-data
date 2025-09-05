@@ -1,5 +1,5 @@
 import json
-from typing import Dict, List
+from typing import Dict, List, Union
 from mctypes.meta import Platform
 import os
 
@@ -20,7 +20,7 @@ def get_attr_path(platform: Platform, version: str, attr: str) -> str:
         raise ValueError(f"attribute: {attr} not found for version: {version} on platform: {platform.name}")
     return os.path.normpath(os.path.join(DATA_PATH, versionPaths[attr], f"{attr}.json"))
 
-def open_attr_file(platfom: Platform, version: str, attr: str) -> List[dict]: #for now only list json files
+def open_attr_file(platfom: Platform, version: str, attr: str) -> Union[Dict, List[dict]]:
     path = get_attr_path(platfom, version, attr)
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)

@@ -13,6 +13,9 @@ from pydantic import (
     StringConstraints,
 )
 
+from .meta import Platform
+from utils.paths import open_attr_file
+
 # ---------- Enums ----------
 
 BoundingBox = Literal["block", "empty"]
@@ -167,3 +170,22 @@ class Blocks(RootModel[List[Block]]):
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate block ids found in 'blocks'.")
         return self
+    
+    @staticmethod
+    def init_from_version(platform: Platform, version: str) -> Blocks:
+        """Returns a list of all blocks."""
+        return Blocks(open_attr_file(platform, version, "blocks"))
+    
+    def get_block_by_name(self, name: str) -> Block:
+        """Returns a block by its name."""
+        for block in self.root:
+            if block.name == name:
+                return block
+        raise ValueError(f"Block with name: {name} not found")
+    
+    def get_block_by_id(self, id: int) -> Block:
+        """Returns a block by its numerical ID."""
+        for block in self.root:
+            if block.id == id:
+                return block
+        raise ValueError(f"Block with id: {id} not found")

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import List, Optional, Annotated
 
+
 from pydantic import (
     BaseModel,
     RootModel,
@@ -12,7 +13,8 @@ from pydantic import (
     StringConstraints,
 )
 
-# ---------- Common ----------
+from .meta import Platform
+from utils.paths import open_attr_file
 
 NonEmptyNoSpace = Annotated[str, StringConstraints(pattern=r"\S+")]
 
@@ -101,3 +103,21 @@ class Items(RootModel[List[Item]]):
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate item ids found in 'items'.")
         return self
+    @staticmethod
+    def init_from_version(platform: Platform, version: str) -> "Items":
+        """Returns a list of all items."""
+        return Items(open_attr_file(platform, version, "items"))
+
+    def get_item_by_name(self, name: str) -> Item:
+        """Returns a item by its name."""
+        for item in self.root:
+            if item.name == name:
+                return item
+        raise ValueError(f"item with name: {name} not found")
+
+    def get_item_by_id(self, id: int) -> Item:
+        """Returns a item by its numerical ID."""
+        for item in self.root:
+            if item.id == id:
+                return item
+        raise ValueError(f"item with id: {id} not found")

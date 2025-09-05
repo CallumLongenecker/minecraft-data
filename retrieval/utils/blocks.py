@@ -7,7 +7,7 @@ def get_all_blocks(platform: Platform, version: str) -> Blocks:
     """Returns a list of all blocks."""
     return Blocks(open_attr_file(platform, version, "blocks"))
 
-def get_block_by_name(name: str, platform: Platform, version: str):
+def get_block_by_name(name: str, platform: Platform, version: str) -> Block:
     """Returns a block by its name."""
     blocks: Blocks = get_all_blocks(platform, version)
     for block in blocks.root:
@@ -15,11 +15,11 @@ def get_block_by_name(name: str, platform: Platform, version: str):
             return block
     raise ValueError(f"Block with name: {name} not found for version: {version} on platform: {platform.name}")
 
-def get_block_by_id(id: int, platform: Platform, version: str):
+def get_block_by_id(id: int, platform: Platform, version: str) -> Block:
     """Returns a block by its numerical ID."""
-    blocks = get_all_blocks(platform, version)
-    for block in blocks:
-        if block["id"] == id:
+    blocks: Blocks = get_all_blocks(platform, version)
+    for block in blocks.root:
+        if block.id == id:
             return block
     raise ValueError(f"Block with id: {id} not found for version: {version} on platform: {platform.name}")
 
