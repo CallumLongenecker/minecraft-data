@@ -116,6 +116,14 @@ class ShapedRecipe(BaseModel):
                         ids.add(cell.id)
         return ids
 
+    def is_craftable_in_inventory(self) -> bool:
+        """Returns True if the recipe can be crafted in the 2x2 inventory grid."""
+        if len(self.inShape.root) > 2:
+            return False
+        if any(len(row) > 2 for row in self.inShape.root):
+            return False
+        return True
+
 
 class ShapelessRecipe(BaseModel):
     """Shapeless recipe: { result, ingredients }"""

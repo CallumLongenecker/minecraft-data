@@ -56,6 +56,8 @@ class GameInstance:
         except ValueError as e:
             return None
     
+    
+    
     def recipe_to_markdown(self, recipe: Union[ShapedRecipe, ShapelessRecipe]) -> str:
         """Converts a recipe to a markdown string representation."""
         if isinstance(recipe, ShapedRecipe):
@@ -126,3 +128,19 @@ class GameInstance:
 
             
             
+            
+        """Things still to do for mvp:
+        
+        - items from block drops (ie stone comes from cobblestone) for example some method get_what_drops(item_identifier) that checks all blocks for drops containing the item
+        
+        - smelting recipes
+        
+        - inventory catalogue
+        
+        -consider all factors and create graph of actions with costs (how much is still needed, tools needed)
+        
+        - find shortest path to get item such as cobblestone (maybe build a graph of actions/items) actions could include mine, craft, smelt, etc.
+           -maybe a find_all_sources for an item that considers inventory, options to mine, craft, smelt
+           - graph of items/actions with cost
+        
+        """
